@@ -1,5 +1,5 @@
 # Using a Cluster Generator selector noted below. This assumes that clusters that want to run Wasm workloads should have a label `wasmWorkloads=true`.
-# The Cosmonic Control Console ApplicationSet should be deployed just once per cluster.
+# The Cosmonic Control ApplicationSet should be deployed just once per cluster.
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
@@ -23,7 +23,7 @@ spec:
       source:
         chart: cosmonic-control
         repoURL: oci://ghcr.io/cosmonic/cosmonic-control
-        targetRevision: ">=0.8.1"
+        targetRevision: ">=0.13.0"
         helm:
           values: |
             cosmonicLicenseKey: "not-a-valid-license"

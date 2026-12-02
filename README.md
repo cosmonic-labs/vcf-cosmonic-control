@@ -54,39 +54,24 @@ Refer to the [Cosmonic Control documentation](https://docs.cosmonic.com/install-
 
 ### Option 1: Helm Installation
 
-#### Basic Installation (Without Console UI)
+#### Basic Installation
 
 Install Cosmonic Control with a Cluster IP service for the Envoy proxy:
 
 ```bash
 helm install cosmonic-control oci://ghcr.io/cosmonic/cosmonic-control \
-  --version 0.8.1 \
+  --version 0.13.0 \
   --namespace cosmonic-system \
   --create-namespace \
   --set envoy.service.type=ClusterIP \
   --set cosmonicLicenseKey="<insert-license-key>"
 ```
 
-#### Installation With Console UI
-
-To enable the Cosmonic Control Console UI, configure the `console_ui.enabled` and `hostName` parameters. A sample values file is available in [cosmonic-control/values.yaml](cosmonic-control/values.yaml).
-
-```bash
-helm install cosmonic-control oci://ghcr.io/cosmonic/cosmonic-control \
-  --version 0.8.1 \
-  --namespace cosmonic-system \
-  --create-namespace \
-  --set envoy.service.type=ClusterIP \
-  --set cosmonicLicenseKey="<insert-license-key>" \
-  --set hostName="console.localhost.cosmonic.sh" \
-  --set console_ui.enabled=true
-```
-
 #### Install Cosmonic Control Hostgroup
 
 ```bash
 helm install hostgroup oci://ghcr.io/cosmonic/cosmonic-control-hostgroup \
-  --version 0.8.1 \
+  --version 0.13.0 \
   --namespace cosmonic-system
 ```
 
@@ -96,7 +81,7 @@ The [vcf-contour](vcf-contour/) folder contains ingress configurations for integ
 
 **[vcf-contour/vcf-nihao-example-deployment.yaml](vcf-contour/vcf-nihao-example-deployment.yaml):** This example demonstrates basic Contour ingress functionality. Refer to the [VMware Contour ingress documentation](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vsphere-supervisor-services-and-standalone-components/latest/managing-vsphere-kuberenetes-service-clusters-and-workloads/deploying-workloads-on-tkg-service-clusters/ingress-using-contour.html) for implementation details.
 
-**[vcf-contour/cosmonic-ingress.yaml](vcf-contour/cosmonic-ingress.yaml):** Configures ingress for the Cosmonic Console and Perses UI in the `cosmonic-system` namespace. The default hostnames are `console.vcf.cosmonic.world` and `perses.vcf.cosmonic.world`. For testing, you may use `localhost.cosmonic.sh` which resolves to 127.0.0.1.
+**[vcf-contour/cosmonic-ingress.yaml](vcf-contour/cosmonic-ingress.yaml):** Configures ingress for the Perses UI in the `cosmonic-system` namespace. The default hostname is `perses.vcf.cosmonic.world`. For testing, you may use `localhost.cosmonic.sh` which resolves to 127.0.0.1.
 
 **[vcf-contour/vcf-wasm-ingress.yaml](vcf-contour/vcf-wasm-ingress.yaml):** Routes all `*.vcf-wasm.cosmonic.world` traffic to the Cosmonic Envoy ingress service. For production environments, consider specifying individual hosts instead of wildcards to reduce invalid hostname requests.
 
@@ -108,7 +93,7 @@ For a GitOps-based deployment approach using ArgoCD, see the [sample-argo-gh-fol
 
 ## Deploying WebAssembly Workloads
 
-WebAssembly workloads are deployed by creating an HTTPTrigger resource. Examples are available in the [sample-argo-gh-folder-structure/apps](sample-argo-gh-folder-structure/apps/) folder.
+WebAssembly workloads are deployed by creating a `WorkloadDeployment` that runs the components and a `control.cosmonic.io/v1alpha2` `HTTPTrigger` that routes a hostname and paths to it (Cosmonic Control v0.13.0 or later). Examples are available in the [sample-argo-gh-folder-structure/apps](sample-argo-gh-folder-structure/apps/) folder.
 
 For additional examples and deployment patterns, refer to the [Cosmonic Labs control-demos repository](https://github.com/cosmonic-labs/control-demos).
 
@@ -117,6 +102,6 @@ For additional examples and deployment patterns, refer to the [Cosmonic Labs con
 The welcome-tour demo demonstrates deploying Wasm workloads using Helm. Refer to the [welcome-tour repository](https://github.com/cosmonic-labs/control-demos/tree/main/welcome-tour) for implementation details.
 
 ```bash
-helm install welcome-tour --version 0.1.2 oci://ghcr.io/cosmonic-labs/charts/http-trigger \
+helm install welcome-tour --version 0.2.0 oci://ghcr.io/cosmonic-labs/charts/http-trigger \
   -f https://raw.githubusercontent.com/cosmonic-labs/control-demos/refs/heads/main/welcome-tour/values.http-trigger.yaml
 ```
